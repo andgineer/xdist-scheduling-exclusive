@@ -18,5 +18,5 @@ mkdocs-awesome-pages-plugin
 # build & reqs management
 -e .
 hatchling
-toml
+tomli_w
 uv

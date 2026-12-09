@@ -1,19 +1,33 @@
 [build-system]
-requires = [ "hatchling",]
+requires = [
+    "hatchling",
+]
 build-backend = "hatchling.build"
 
 [project]
 name = "xdist-scheduling-exclusive"
-dynamic = [ "version",]
+dynamic = [
+    "version",
+]
 description = "pytest-xdist scheduler that runs some tests on dedicated workers. can significantly improve runtime by running long tests on separate workers."
-keywords = [ "opensearch", "log", "log-handler",]
-classifiers = [ "Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Operating System :: OS Independent",]
+keywords = [
+    "opensearch",
+    "log",
+    "log-handler",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
 readme = "README.md"
 requires-python = ">=3.9"
-dependencies = [ "pytest-xdist",]
-[[project.authors]]
-name = "Andrey Sorokin"
-email = "andrey@sorokin.engineer"
+dependencies = [
+    "pytest-xdist",
+]
+authors = [
+    { name = "Andrey Sorokin", email = "andrey@sorokin.engineer" },
+]
 
 [project.license]
 file = "LICENSE.txt"
@@ -25,14 +39,17 @@ Documentation = "https://andgineer.github.io/xdist-scheduling-exclusive/"
 [tool.setuptools]
 packages = "find:"
 
-[tool.ruff]
-line-length = 110
-
 [tool.setuptools.package-dir]
 "" = "src"
 
 [tool.setuptools.manifest]
-include = [ "README.md", "LICENSE.txt",]
+include = [
+    "README.md",
+    "LICENSE.txt",
+]
+
+[tool.ruff]
+line-length = 110
 
 [tool.hatch.version]
 path = "src/xdist_scheduling_exclusive/__about__.py"
