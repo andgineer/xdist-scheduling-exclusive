@@ -1,6 +1,6 @@
 """pytest-xdist LoadScopeScheduling descendant that schedule exclusive tests to dedicated nodes."""
 
-from typing import Any, Optional
+from typing import Any
 
 from xdist.scheduler.loadfile import LoadScopeScheduling
 
@@ -19,8 +19,8 @@ class ExclusiveLoadScopeScheduling(LoadScopeScheduling):  # type: ignore  # pyli
     def __init__(
         self,
         config: Any,
-        log: Optional[Any] = None,
-        exclusive_tests: Optional[list[str]] = None,
+        log: Any | None = None,
+        exclusive_tests: list[str] | None = None,
         dedicate_nodes: bool = False,
     ) -> None:
         """Load tests from exclusive_tests.txt.

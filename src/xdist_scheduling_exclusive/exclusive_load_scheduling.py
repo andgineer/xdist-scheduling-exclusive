@@ -1,7 +1,7 @@
 """pytest-xdist scheduler that runs exclusive tests on dedicated workers."""
 
 from functools import cached_property
-from typing import Any, Optional
+from typing import Any
 
 from xdist.dsession import LoadScheduling
 from xdist.workermanage import WorkerController
@@ -20,8 +20,8 @@ class ExclusiveLoadScheduling(LoadScheduling):  # type: ignore
     def __init__(
         self,
         config: Any,
-        log: Optional[Any] = None,
-        exclusive_tests: Optional[list[str]] = None,
+        log: Any | None = None,
+        exclusive_tests: list[str] | None = None,
     ) -> None:
         """Load tests from exclusive_tests.txt."""
         super().__init__(config, log)

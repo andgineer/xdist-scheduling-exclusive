@@ -87,6 +87,6 @@ Uses modern Python packaging with:
 ## Development Notes
 
 - Line length differs between source (100) and tests (99) due to ruff configuration
-- CI tests across Python 3.9-3.12 on Ubuntu, macOS, and Windows
+- CI tests across Python 3.11-3.13 on Ubuntu, macOS, and Windows
 - MyPy configured with lenient missing import handling
 - Coverage reporting integrated with multiple services (Codecov, Coveralls)

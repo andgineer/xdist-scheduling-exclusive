@@ -8,10 +8,10 @@ License: MIT
 """
 
 import argparse
+import tomllib
 from typing import Any
 
 import tomli_w
-import tomllib
 
 PROJECT_METADATA_FILE_NAME = "pyproject.toml"
 REQUIREMENTS_FILE_NAME = "requirements.txt"

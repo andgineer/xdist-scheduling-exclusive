@@ -1,6 +1,6 @@
 """pytest-xdist LoadFileScheduling descendant that place exclusive tests to separate group."""
 
-from typing import Any, Optional
+from typing import Any
 
 from xdist.scheduler.loadfile import LoadFileScheduling
 
@@ -19,8 +19,8 @@ class ExclusiveLoadFileScheduling(LoadFileScheduling):  # type: ignore  # pylint
     def __init__(
         self,
         config: Any,
-        log: Optional[Any] = None,
-        exclusive_tests: Optional[list[str]] = None,
+        log: Any | None = None,
+        exclusive_tests: list[str] | None = None,
     ) -> None:
         """Load tests from exclusive_tests.txt."""
         super().__init__(config, log)
