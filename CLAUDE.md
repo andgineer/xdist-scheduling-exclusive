@@ -29,10 +29,16 @@ source ./activate.sh && python -m pytest tests/test_exclusive_load_scheduling.py
 source ./activate.sh && pre-commit run --all-files
 
 # Version management
-source ./activate.sh && make ver-bug       # Bump patch version
-source ./activate.sh && make ver-feature   # Bump minor version
-source ./activate.sh && make ver-release   # Bump major version
+source ./activate.sh && make ver-bug       # Release the current commit as a patch version (DRY_RUN=1 only previews)
+source ./activate.sh && make ver-feature   # Release it as a minor version
+source ./activate.sh && make ver-release   # Release it as a major version
 ```
+
+**The Git tag `vX.Y.Z` is the version; no committed file holds it.** `make ver-*` tags the current
+pushed commit and pushes only the tag, so a release has no commit or test run of its own. The publish
+workflow looks up the CI run of that exact commit on the default branch, waits for it if needed, and
+publishes only if it passed. After a failed or cancelled run, rerun CI, then the failed publish job.
+Any other commit builds as `<last release>+g<hash>`, which PyPI refuses.
 
 **IMPORTANT**: Always activate the virtual environment before running any commands. Use `source ./activate.sh` before each command.
 
@@ -81,7 +87,7 @@ The `--validate-scheduling` flag enables runtime validation that exclusive tests
 Uses modern Python packaging with:
 - **hatchling** build backend (not setuptools)
 - **uv** for fast dependency management
-- **src/** layout with dynamic versioning from `__about__.py`
+- **src/** layout with the version taken from the Git tag
 - Pre-commit hooks with ruff, mypy, and standard checks
 
 ## Development Notes

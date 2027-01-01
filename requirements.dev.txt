@@ -124,6 +124,7 @@ python-discovery==1.9.11
     # via virtualenv
 pyyaml==6.0.4
     # via
+    #   -r requirements.dev.in
     #   mkdocs
     #   mkdocs-get-deps
     #   pre-commit
