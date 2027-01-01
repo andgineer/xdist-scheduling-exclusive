@@ -109,6 +109,8 @@ def test_declining_and_dry_runs_create_no_tag(repository, monkeypatch, capsys):
         (lambda repo: repo.run("switch", "-q", "-c", "feature"), "from main or master"),
         (lambda repo: repo.commit(), "must match origin/main"),
     ],
+    # tests/conftest.py names a file after each test, and Windows rejects the default "<lambda>".
+    ids=["uncommitted", "other-branch", "unpushed"],
 )
 def test_only_the_pushed_state_of_the_main_branch_is_released(repository, change, message):
     change(repository)
