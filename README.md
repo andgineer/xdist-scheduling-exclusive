@@ -4,12 +4,12 @@
 
 | Name                                                                 |    Stmts |     Miss |   Cover |   Missing |
 |--------------------------------------------------------------------- | -------: | -------: | ------: | --------: |
-| src/xdist\_scheduling\_exclusive/\_\_about\_\_.py                    |        1 |        1 |      0% |         1 |
+| src/xdist\_scheduling\_exclusive/\_\_about\_\_.py                    |       37 |        0 |    100% |           |
 | src/xdist\_scheduling\_exclusive/exclusive\_load\_scheduling.py      |       44 |        9 |     80% |27-29, 34-40, 50, 81 |
 | src/xdist\_scheduling\_exclusive/exclusive\_loadfile\_scheduling.py  |       13 |        0 |    100% |           |
 | src/xdist\_scheduling\_exclusive/exclusive\_loadscope\_scheduling.py |       46 |        1 |     98% |        93 |
 | src/xdist\_scheduling\_exclusive/scheduler\_base.py                  |       12 |        0 |    100% |           |
-| **TOTAL**                                                            |  **116** |   **11** | **91%** |           |
+| **TOTAL**                                                            |  **152** |   **10** | **93%** |           |
 
 
 ## Setup coverage badge
